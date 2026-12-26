@@ -1,0 +1,50 @@
+# Blueprint de Render (opcional). Crea los 3 microservicios NestJS de una vez.
+# El build necesita las devDependencies (Nest CLI y TypeScript), por eso --include=dev.
+# Si Render pide la ruta del archivo, usar: actividad_6_microservicios/render.yaml
+# Las variables marcadas con sync: false se escriben a mano en el panel de Render.
+services:
+  - type: web
+    name: usuarios-service
+    runtime: node
+    plan: free
+    rootDir: actividad_6_microservicios/usuarios-service
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "true"
+
+  - type: web
+    name: libros-service
+    runtime: node
+    plan: free
+    rootDir: actividad_6_microservicios/libros-service
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "true"
+
+  - type: web
+    name: prestamos-service
+    runtime: node
+    plan: free
+    rootDir: actividad_6_microservicios/prestamos-service
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: USUARIOS_URL
+        sync: false
+      - key: LIBROS_URL
+        sync: false

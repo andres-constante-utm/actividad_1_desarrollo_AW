@@ -1,0 +1,76 @@
+# Biblioteca con microservicios (NestJS + Angular + PostgreSQL) - Actividad 6 (DAW 2026-2, grupo APP_J)
+# Es independiente del docker-compose.yml de la materia: tiene su propia base de datos
+# y sus propios puertos, así no choca con daw-dev (3000, 4200) ni con daw-db (5432).
+#
+#   Arrancar:  docker compose up -d --build
+#   Detener:   docker compose down        (agrega -v para borrar también los datos)
+name: biblioteca
+
+services:
+  # Base de datos local. Cada microservicio crea su propio esquema (usuarios, libros, prestamos)
+  # al arrancar, ejecutando su archivo db/init.sql.
+  db:
+    image: postgres:17-alpine
+    environment:
+      - POSTGRES_USER=biblioteca
+      - POSTGRES_PASSWORD=biblioteca
+      - POSTGRES_DB=biblioteca
+    ports:
+      - "5433:5432"
+    volumes:
+      - biblioteca_datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U biblioteca -d biblioteca"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  usuarios:
+    build: ./usuarios-service
+    environment:
+      - PORT=3001
+      - DATABASE_URL=postgresql://biblioteca:biblioteca@db:5432/biblioteca
+    ports:
+      - "3001:3001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  libros:
+    build: ./libros-service
+    environment:
+      - PORT=3002
+      - DATABASE_URL=postgresql://biblioteca:biblioteca@db:5432/biblioteca
+    ports:
+      - "3002:3002"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  prestamos:
+    build: ./prestamos-service
+    environment:
+      - PORT=3003
+      - DATABASE_URL=postgresql://biblioteca:biblioteca@db:5432/biblioteca
+      # Dentro de la red de Docker los servicios se llaman por su nombre
+      - USUARIOS_URL=http://usuarios:3001
+      - LIBROS_URL=http://libros:3002
+    ports:
+      - "3003:3003"
+    depends_on:
+      db:
+        condition: service_healthy
+      usuarios:
+        condition: service_started
+      libros:
+        condition: service_started
+
+  # Frontend Angular: se compila y se sirve con nginx en http://localhost:8080
+  # (las URLs de las APIs están en frontend/public/config.js)
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+
+volumes:
+  biblioteca_datos:

@@ -1,0 +1,10 @@
+# Configuración de Netlify para el frontend Angular.
+# En Netlify, "Base directory" debe ser: actividad_6_microservicios/frontend
+[build]
+  # 1) genera public/config.js con las URLs de Render, 2) instala, 3) compila Angular
+  command = "node build-config.js && npm ci && npm run build"
+  publish = "dist/frontend/browser"
+
+[build.environment]
+  # Angular 22 necesita Node 20 o superior
+  NODE_VERSION = "22"

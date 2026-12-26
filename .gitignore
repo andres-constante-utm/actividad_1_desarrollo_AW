@@ -1,0 +1,15 @@
+# Archivos del sistema y temporales de Office
+.DS_Store
+~$*
+
+# Secretos: cadenas de conexión, contraseñas y llaves NO se suben al repositorio
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencias y resultados de compilación
+node_modules/
+dist/
+.angular/

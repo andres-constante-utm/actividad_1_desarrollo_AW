@@ -26,6 +26,7 @@ En esta materia aprendemos programación web en el cliente (HTML, CSS y JavaScri
 |-----|-----------|---------|-------------|
 | 1 | Creación de repositorio en GitHub | [actividad_1_repositorio](actividad_1_repositorio/README.md) | Evidencia de los commits de cada integrante en el README. |
 | 3 | Calculadora web | [actividad_3_calculadora](actividad_3_calculadora/README.md) | Calculadora hecha solo con HTML, CSS y JavaScript. |
+| 6 | Aplicación web con arquitectura de microservicios | [actividad_6_microservicios](actividad_6_microservicios/README.md) | Biblioteca con 3 microservicios (NestJS + TypeORM), frontend Angular y PostgreSQL. |
 
 > Esta tabla se irá actualizando con cada actividad nueva.
 
