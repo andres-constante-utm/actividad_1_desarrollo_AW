@@ -1,0 +1,232 @@
+/* Estilos globales del frontend Angular (misma paleta que la portada y la calculadora) */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef1f7;
+    color: #1f3a5f;
+    margin: 0;
+}
+
+header {
+    background-color: #1f3a5f;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0 0 5px 0;
+    font-size: 26px;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.oculto {
+    display: none;
+}
+
+/* Mensajes de éxito y de error */
+.mensaje {
+    max-width: 900px;
+    margin: 15px auto 0 auto;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.mensaje.exito {
+    background-color: #d8f1e5;
+    color: #1d6b48;
+}
+
+.mensaje.error {
+    background-color: #fbe0e0;
+    color: #a12a2a;
+}
+
+.mensaje.info {
+    background-color: #dce8fb;
+    color: #1f55b8;
+}
+
+/* Pestañas */
+.pestanas {
+    max-width: 900px;
+    margin: 15px auto 0 auto;
+    display: flex;
+    gap: 8px;
+    padding: 0 10px;
+}
+
+.pestana {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    background-color: #c9d3e6;
+    color: #1f3a5f;
+    cursor: pointer;
+}
+
+.pestana:hover {
+    background-color: #b5c3de;
+}
+
+.pestana.activa {
+    background-color: #2d6cdf;
+    color: #ffffff;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 10px 20px 10px;
+}
+
+section {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0px 2px 6px #c3cad8;
+}
+
+h2 {
+    color: #2d6cdf;
+    font-size: 20px;
+    margin-top: 0;
+}
+
+/* Formularios */
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input[type="text"], input[type="email"], select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #b5c3de;
+    border-radius: 6px;
+}
+
+button.boton-principal, .boton-tabla {
+    padding: 10px 18px;
+    font-size: 15px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2f9e6b;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+button.boton-principal:hover, .boton-tabla:hover {
+    background-color: #25805a;
+}
+
+.boton-tabla {
+    padding: 6px 12px;
+    font-size: 13px;
+    background-color: #e5a93d;
+    color: #1f3a5f;
+}
+
+.boton-tabla:hover {
+    background-color: #cf9328;
+}
+
+.filtro {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.nota {
+    font-size: 13px;
+    margin-top: -15px;
+    margin-bottom: 25px;
+}
+
+/* Cada campo del formulario con su mensaje de error debajo */
+.campo {
+    flex: 1;
+    min-width: 160px;
+}
+
+.error-campo {
+    display: block;
+    margin-top: 4px;
+    color: #a12a2a;
+    font-size: 13px;
+}
+
+input.ng-touched.ng-invalid, select.ng-touched.ng-invalid {
+    border-color: #a12a2a;
+}
+
+/* Tablas */
+.tabla-caja {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #1f3a5f;
+    color: #ffffff;
+    text-align: left;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #d6dbe6;
+}
+
+.etiqueta {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.etiqueta.verde {
+    background-color: #d8f1e5;
+    color: #1d6b48;
+}
+
+.etiqueta.roja {
+    background-color: #fbe0e0;
+    color: #a12a2a;
+}
+
+footer {
+    text-align: center;
+    font-size: 13px;
+    padding: 15px;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 20px;
+    }
+
+    .pestana {
+        font-size: 13px;
+        padding: 10px 4px;
+    }
+
+    section {
+        padding: 12px;
+    }
+}

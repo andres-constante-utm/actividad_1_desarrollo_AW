@@ -1,0 +1,47 @@
+<section>
+  <h2>Registrar libro</h2>
+  <form [formGroup]="formulario" (ngSubmit)="registrar()" novalidate>
+    <div class="campo">
+      <input type="text" formControlName="titulo" placeholder="Título">
+      @if (formulario.controls.titulo.touched && formulario.controls.titulo.invalid) {
+        <small class="error-campo">El título es obligatorio</small>
+      }
+    </div>
+    <div class="campo">
+      <input type="text" formControlName="autor" placeholder="Autor">
+      @if (formulario.controls.autor.touched && formulario.controls.autor.invalid) {
+        <small class="error-campo">El autor es obligatorio</small>
+      }
+    </div>
+    <button type="submit" class="boton-principal">Registrar</button>
+  </form>
+
+  <h2>Libros</h2>
+  <label class="filtro">
+    <input type="checkbox" [formControl]="soloDisponibles" (change)="cargar()">
+    Mostrar solo los disponibles
+  </label>
+  <div class="tabla-caja">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Título</th><th>Autor</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        @for (l of libros(); track l.id) {
+          <tr>
+            <td>{{ l.id }}</td>
+            <td>{{ l.titulo }}</td>
+            <td>{{ l.autor }}</td>
+            <td>
+              <span class="etiqueta" [class.verde]="l.disponible" [class.roja]="!l.disponible">
+                {{ l.disponible ? 'Disponible' : 'Prestado' }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td></td><td>{{ cargando() ? 'Cargando...' : 'No hay libros para mostrar' }}</td><td></td><td></td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

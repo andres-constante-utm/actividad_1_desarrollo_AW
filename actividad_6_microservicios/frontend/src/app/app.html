@@ -1,0 +1,34 @@
+<header>
+  <h1>📚 Biblioteca con Microservicios</h1>
+  <p>Desarrollo de Aplicaciones Web · Grupo APP_J · Actividad 6 (NestJS + Angular)</p>
+</header>
+
+<!-- Mensaje de éxito, error o información (viene del servicio compartido) -->
+@if (mensajes.actual(); as mensaje) {
+  <div class="mensaje" [class]="'mensaje ' + mensaje.tipo">{{ mensaje.texto }}</div>
+}
+
+<!-- Pestañas para cambiar entre los tres microservicios -->
+<nav class="pestanas">
+  <button type="button" class="pestana" [class.activa]="pestana() === 'usuarios'" (click)="cambiarPestana('usuarios')">👤 Usuarios</button>
+  <button type="button" class="pestana" [class.activa]="pestana() === 'libros'" (click)="cambiarPestana('libros')">📖 Libros</button>
+  <button type="button" class="pestana" [class.activa]="pestana() === 'prestamos'" (click)="cambiarPestana('prestamos')">🔄 Préstamos</button>
+</nav>
+
+<main>
+  @switch (pestana()) {
+    @case ('usuarios') {
+      <app-usuarios />
+    }
+    @case ('libros') {
+      <app-libros />
+    }
+    @case ('prestamos') {
+      <app-prestamos />
+    }
+  }
+</main>
+
+<footer>
+  <p>© 2026 · Universidad Técnica de Manabí · Los servicios gratuitos pueden tardar hasta 1 minuto en despertar la primera vez.</p>
+</footer>

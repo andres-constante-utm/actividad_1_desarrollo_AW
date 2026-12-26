@@ -1,0 +1,61 @@
+<section>
+  <h2>Registrar préstamo</h2>
+  <form [formGroup]="formulario" (ngSubmit)="registrar()" novalidate>
+    <div class="campo">
+      <select formControlName="usuario_id">
+        <option [ngValue]="null">Selecciona un usuario</option>
+        @for (u of usuarios(); track u.id) {
+          <option [ngValue]="u.id">{{ u.nombre }} ({{ u.correo }})</option>
+        }
+      </select>
+      @if (formulario.controls.usuario_id.touched && formulario.controls.usuario_id.invalid) {
+        <small class="error-campo">Selecciona un usuario</small>
+      }
+    </div>
+    <div class="campo">
+      <select formControlName="libro_id">
+        <option [ngValue]="null">Selecciona un libro disponible</option>
+        @for (l of librosDisponibles(); track l.id) {
+          <option [ngValue]="l.id">{{ l.titulo }} - {{ l.autor }}</option>
+        }
+      </select>
+      @if (formulario.controls.libro_id.touched && formulario.controls.libro_id.invalid) {
+        <small class="error-campo">Selecciona un libro</small>
+      }
+    </div>
+    <button type="submit" class="boton-principal">Prestar</button>
+  </form>
+  <p class="nota">Solo aparecen los libros disponibles. El servicio de Préstamos valida que el usuario exista y que el libro esté disponible.</p>
+
+  <h2>Historial de préstamos</h2>
+  <div class="tabla-caja">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Usuario</th><th>Libro</th><th>Fecha</th><th>Estado</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (p of prestamos(); track p.id) {
+          <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.usuario_nombre }}</td>
+            <td>{{ p.libro_titulo }}</td>
+            <td>{{ p.fecha_prestamo | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <span class="etiqueta" [class.roja]="p.estado === 'activo'" [class.verde]="p.estado !== 'activo'">
+                {{ p.estado === 'activo' ? 'Activo' : 'Devuelto' }}
+              </span>
+            </td>
+            <td>
+              <!-- Solo los préstamos activos tienen botón para devolver -->
+              @if (p.estado === 'activo') {
+                <button type="button" class="boton-tabla" (click)="devolver(p.id)">Devolver</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td></td><td>{{ cargando() ? 'Cargando...' : 'Todavía no hay préstamos' }}</td><td></td><td></td><td></td><td></td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
