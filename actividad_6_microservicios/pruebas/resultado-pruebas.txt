@@ -1,0 +1,21 @@
+OK    Usuarios: registrar usuario (201)
+OK    Usuarios: correo repetido (409)
+OK    Usuarios: datos vacíos (400)
+OK    Usuarios: consultar lista
+OK    Libros: registrar libro (201, disponible)
+OK    Libros: datos vacíos (400)
+OK    Libros: aparece en disponibles
+OK    Préstamos: usuario inexistente (404)
+OK    Préstamos: libro inexistente (404)
+OK    Préstamos: datos inválidos (400)
+OK    Préstamos: registrar préstamo (201, activo)
+OK    Libros: el libro quedó NO disponible
+OK    Libros: ya no aparece en disponibles
+OK    Préstamos: libro ya prestado (409)
+OK    Préstamos: aparece en el historial
+OK    Préstamos: 3 peticiones simultáneas, solo 1 tiene éxito
+OK    Préstamos: devolver (estado devuelto)
+OK    Préstamos: devolver dos veces (409)
+OK    Libros: el libro volvió a estar disponible
+
+TODAS LAS PRUEBAS OK
